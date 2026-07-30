@@ -1,0 +1,68 @@
+<section class="container events-page">
+  <div class="events-hero container">
+    <span class="events-hero__flank">LOCAL EVENTS</span>
+    <div class="events-hero__center">
+      <h1>Events</h1>
+      <p>What's happening in Ohrid right now.</p>
+    </div>
+    <span class="events-hero__flank">INTERNATIONAL EVENTS</span>
+  </div>
+
+  <div class="events-filter">
+    <button
+      class="events-filter__btn"
+      [class.active]="activeFilter() === 'local'"
+      (click)="setFilter('local')"
+    >
+      Local events
+    </button>
+    <button
+      class="events-filter__btn"
+      [class.active]="activeFilter() === 'festival'"
+      (click)="setFilter('festival')"
+    >
+      Internacional events
+    </button>
+  </div>
+
+  @if (loading()) {
+    <p>Loading events...</p>
+  } @else if (error()) {
+    <p class="events-error">{{ error() }}</p>
+  } @else if (filteredEvents().length === 0) {
+    <p class="events-empty">No {{ activeFilter() === 'local' ? 'local events' : 'festivals' }} scheduled right now.</p>
+  } @else {
+    <div class="events-timeline">
+      @for (event of filteredEvents(); track event.id) {
+        <article class="event-row" [class.event-row--stacked]="activeFilter() === 'festival'">
+          <div class="event-row__media">
+            @if (event.image_url) {
+              <img [src]="event.image_url" [alt]="event.name" class="event-row__image" />
+            }
+            <span class="event-row__date">{{ formatDate(event.event_start) }}</span>
+          </div>
+
+          <div class="event-row__content">
+            <h3>{{ event.name }}</h3>
+            @if (event.location) {
+              <p class="event-row__location">📍 {{ event.location }}</p>
+            }
+            <p class="event-row__description" [innerHTML]="event.description | linkify"></p>
+          </div>
+        </article>
+      }
+    </div>
+  }
+
+  @if (activeFilter() === 'festival') {
+    <div class="events-cta">
+      <div class="events-cta__text">
+        <h3>Looking for concerts and live shows?</h3>
+        <p>Discover upcoming gigs and performances in Ohrid on Bandsintown</p>
+      </div>
+      <a href="https://www.bandsintown.com/c/ohrid-north-macedonia" target="_blank" class="events-cta__btn">
+        See live concerts →
+      </a>
+    </div>
+  }
+</section>

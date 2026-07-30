@@ -1,0 +1,99 @@
+[debug] [2026-07-30T08:54:04.711Z] ----------------------------------------------------------------------
+[debug] [2026-07-30T08:54:04.717Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\bojan\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only hosting --debug
+[debug] [2026-07-30T08:54:04.718Z] CLI Version:   15.25.0
+[debug] [2026-07-30T08:54:04.718Z] Platform:      win32
+[debug] [2026-07-30T08:54:04.719Z] Node Version:  v24.18.0
+[debug] [2026-07-30T08:54:04.719Z] Detected Agent: unknown
+[debug] [2026-07-30T08:54:04.719Z] Time:          Thu Jul 30 2026 10:54:04 GMT+0200 (Central European Summer Time)
+[debug] [2026-07-30T08:54:04.719Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-07-30T08:54:08.657Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-07-30T08:54:08.658Z] > authorizing via signed-in user (bkosto6838@gmail.com)
+[debug] [2026-07-30T08:54:08.659Z] [iam] checking project visit-ohrid-f9892 for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-07-30T08:54:08.690Z] Checked if tokens are valid: true, expires at: 1785402690719
+[debug] [2026-07-30T08:54:08.691Z] Checked if tokens are valid: true, expires at: 1785402690719
+[debug] [2026-07-30T08:54:08.694Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/visit-ohrid-f9892:testIamPermissions [none]
+[debug] [2026-07-30T08:54:08.694Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/visit-ohrid-f9892:testIamPermissions  x-goog-user-project=visit-ohrid-f9892
+[debug] [2026-07-30T08:54:08.694Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/visit-ohrid-f9892:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-07-30T08:54:09.846Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/visit-ohrid-f9892:testIamPermissions 200
+[debug] [2026-07-30T08:54:09.847Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/visit-ohrid-f9892:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-07-30T08:54:09.849Z] Checked if tokens are valid: true, expires at: 1785402690719
+[debug] [2026-07-30T08:54:09.849Z] Checked if tokens are valid: true, expires at: 1785402690719
+[debug] [2026-07-30T08:54:09.850Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/visit-ohrid-f9892 [none]
+[debug] [2026-07-30T08:54:10.340Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/visit-ohrid-f9892 200
+[debug] [2026-07-30T08:54:10.340Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/visit-ohrid-f9892 {"projectId":"visit-ohrid-f9892","projectNumber":"365226111941","displayName":"visitOhrid","name":"projects/visit-ohrid-f9892","resources":{"hostingSite":"visit-ohrid-f9892"},"state":"ACTIVE","labels":{"firebase":"enabled"},"etag":"1_0d1abd65-429d-45d6-a4fc-f427d54b4c43"}
+[info] 
+[info] === Deploying to 'visit-ohrid-f9892'...
+[info] 
+[info] i  deploying hosting 
+[debug] [2026-07-30T08:54:10.350Z] Checked if tokens are valid: true, expires at: 1785402690719
+[debug] [2026-07-30T08:54:10.350Z] Checked if tokens are valid: true, expires at: 1785402690719
+[debug] [2026-07-30T08:54:10.351Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/visit-ohrid-f9892/sites/visit-ohrid-f9892 [none]
+[debug] [2026-07-30T08:54:11.683Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/visit-ohrid-f9892/sites/visit-ohrid-f9892 200
+[debug] [2026-07-30T08:54:11.683Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/visit-ohrid-f9892/sites/visit-ohrid-f9892 {"name":"projects/visit-ohrid-f9892/sites/visit-ohrid-f9892","defaultUrl":"https://visit-ohrid-f9892.web.app","type":"DEFAULT_SITE"}
+[debug] [2026-07-30T08:54:11.694Z] Checked if tokens are valid: true, expires at: 1785402690719
+[debug] [2026-07-30T08:54:11.694Z] Checked if tokens are valid: true, expires at: 1785402690719
+[debug] [2026-07-30T08:54:11.696Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/visit-ohrid-f9892/versions [none]
+[debug] [2026-07-30T08:54:11.696Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/visit-ohrid-f9892/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase"}}
+[debug] [2026-07-30T08:54:13.268Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/visit-ohrid-f9892/versions 200
+[debug] [2026-07-30T08:54:13.269Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/visit-ohrid-f9892/versions {"name":"projects/365226111941/sites/visit-ohrid-f9892/versions/1e90f40f9250ae03","status":"CREATED","config":{},"labels":{"deployment-tool":"cli-firebase"}}
+[info] i  hosting[visit-ohrid-f9892]: beginning deploy... 
+[info] i  hosting[visit-ohrid-f9892]: found 54 files in dist/VisitOhrid/browser 
+[debug] [2026-07-30T08:54:13.313Z] [hosting] uploading with 200 concurrency
+[debug] [2026-07-30T08:54:13.326Z] Checked if tokens are valid: true, expires at: 1785402690719
+[debug] [2026-07-30T08:54:13.326Z] Checked if tokens are valid: true, expires at: 1785402690719
+[debug] [2026-07-30T08:54:13.329Z] [hosting] hash cache [ZGlzdFxWaXNpdE9ocmlkXGJyb3dzZXI] stored for 54 files
+[debug] [2026-07-30T08:54:13.330Z] [hosting][hash queue][FINAL] {"max":6,"min":0,"avg":0.9238454260265141,"active":0,"complete":54,"success":54,"errored":0,"retried":0,"total":54,"elapsed":13}
+[debug] [2026-07-30T08:54:13.331Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/365226111941/sites/visit-ohrid-f9892/versions/1e90f40f9250ae03:populateFiles [none]
+[debug] [2026-07-30T08:54:13.331Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/365226111941/sites/visit-ohrid-f9892/versions/1e90f40f9250ae03:populateFiles {"files":{"/styles-SHK6SONC.css":"4c3e873b4e1abd42cbc65f59d81f695e32a88df5fdad74ba4cfa0a15ce6fae7d","/main-33OZ65JH.js":"f6b50a3b5189161e12a783801ee4a8da62fa0fddf24285018f2e63cd9c168a4f","/index.html":"c409581386e0ecc5ae8cf073d357265d3c84f22ce61c08be6f98e35f43112c1d","/favicon.ico":"a905b13e228420df3dbe746dfb656d37a49736494c0737d00e007c8dc7319912","/chunk-WX82cSpV.js":"d9b85d60013c08b5a19e5164ada4658609bef8b98180b316bdd5b1ab75c67a4a","/chunk-oyK7D4an.js":"ee65f85c642b5f8cdedf1ec50df4dbdd8f4c94cee8e4cc86db37c63152f5fc0b","/chunk-namvYuwr.js":"9e4222e70b8524ea66fd39962fbce20661ee85e12c2ef2094da517de2021385b","/chunk-LtwM4ADC.js":"2b2a83c8c87e227243f09332a94582eaf65168344678b91bd75bb07fcbfdbdc7","/chunk-kkYawxsE.js":"5ba8cd2a1f5e023c8d10e52e6ada773adc7100da8cc0532368e8bb46fad4c8e9","/chunk-ebdPaNjm.js":"e1e65c5ffddd9216ba4526293070dfd7161007d0f37d656ec8362c8460bfd441","/chunk-DZNsTrhL.js":"5fb3187a68edef7868f15103427590fd097b74763c75c22e114bf33be1426c76","/chunk-DWVziY3r.js":"1f1fa202e014188d7b2d25bba1d47a32a6db2e17d5d8752971c48c939c4a4cbb","/chunk-DTAcS7BS.js":"6de6fff359eaf5da2e6cda325d9447b4cd7e638f13a7484ab0188fad1410af3b","/chunk-DPS7ZMDu.js":"fbdc9399923a71e8960889d1eade2c052bc6c8658336cc39d15e1afdc5ece1bd","/chunk-DfFBJsQP.js":"72019771133fb86077203045ea415c0bee853469847c89a7b6a7a06995a865ee","/chunk-DBWhZF03.js":"d3d0bbca299a4eef350b3cfd3417685a911f661be5b693471e6531ac7bc6f4c4","/chunk-D6Jwtpcu.js":"7fb5cbf74203bdf6575defec611a1e2309bc66f8ac9eb74533958566f52724c9","/chunk-D4IeCc4i.js":"5bd8ed40328c55cf8b908eec359cf265150eba4f097813559d58867cdbb6a7ca","/chunk-CyEWeE3u.js":"9cda2dae0f136a2cb7a390fbcc369adf5e58613ffc7b2eabd43bd5f0953ed94c","/chunk-CUbv5Sd-.js":"5d2cc27b1bf19bcde1f4cadf254645a37f0e529d97da444dc3b8db9452f5365f","/chunk-CkvsXhSI.js":"bc90742e199552d22be2037640902f9ed36a0d4b15a04b8e4bf36f47c00f69d3","/chunk-CIP8N00x.js":"0549bce6d8a8c642fef8b10739a71e4ac747fa2ec107aa38a3c5e1c4c99cfab5","/chunk-Ce0aCsLg.js":"8e1280f7323f3d80a0a125c159e4e63186e4b431b87133e684cd29b80968711e","/chunk-C80AU4r1.js":"68b065e3bbe0a559c607d96e78b87a058cdd5afce2eaf510aa77c051a127249b","/chunk-C4VasS5A.js":"367e057e2c4289b34820a1a1c764180c8843b3e3e9b367def2161e1968adbcc1","/chunk-B_yTEZQM.js":"a7c6dc3b51319348d1460fe0713dc8b4ff6b80f4bac616ded4f0046d3f903851","/chunk-BxPkCVWz.js":"8668831cec9ddfc495ef57c6deaad682005b61c64f14901a872f5b620e3a765d","/chunk-BuKOGNK_.js":"90d7bc2c6aafe2d58bcba5cce1bfa50ddfde4976c9b44531ca27929cdf727478","/chunk-BNjaOJS7.js":"e098c7671098057ba345a974616a1686cec7fd36e8d9986a8acf142defb5ab30","/chunk-BlOdh7WY.js":"a5552779309a65b3b148189af31c0095061c86cbdc0d4d27ffab4cfbc142884b","/chunk-BDdXuOnD.js":"37d7eac9ed478332408a46f78f8ab9e3496635b20ce8d9c33baeeb052a824c11","/chunk-6BbibAmV.js":"6f8eecd0e4cf5f70f103c39e522931837e58d09ecbd6693cf2e340b336f28b90","/chunk-3yMY0nzG.js":"ef07f412b246fb8aa2dac0c39b5e19d06ce8ac24c1ff8721a7bac60f98a041b3","/videos/videoNew.mp4":"84928ede8a571a54b93b9e419b5ebe8ebe430c10f289f082f8534d4e776f7dfe","/videos/video1.mp4":"77152afb791c544e1ab5730e79a1026959c2ddd499b67d411983a9bb64cccf9f","/images/water.jpg":"416c070fda73ff319de95f9242742116fc575acd1a19e6bbd917843cc2e04783","/images/voda.jpg":"5bf6d4eafe922e477bd7ef0aa60308ac53ed9c24e33d152ba3a1102c748310bb","/images/taxi.jpg":"5d6ed706291703218f14befe0e39ef7ca8a3b9f7e103680a32930fda8c736a66","/images/sunset.jpg":"4b18aebeccaf7d5b10408144d91490e2979f2cabd1ffefd3b801f57f349130c0","/images/rentailCar.jpg":"aff6e5da774268696c5c17c61de0b21b9739770c08fbdc8f0890d46f9f51cfed","/images/perls.jpg":"a51b0e952237be6fe091a4b710ba8c1ea5fa7999c05c5258e1760e87efe1fc84","/images/people.jpg":"b7b2300be5e4cc4246e17135a9468b4d462796e7b90f8f1c1515cd0fc00a6ee4","/images/oldtown.jpg":"a8d78ce89c9b99c9876fabd747f851f5893e7b3b456aec5e5c931c4751f7ebc2","/images/ohridPerls.jpg":"4c9851f00823f45e4b14b047b1e6da4a74bb78d4ad13107440351ba70e8ecee7","/images/nastan.jpg":"12c200d4f4dd8f30b5d28a2713a0bee91598618208a587a2a8d116550e7b3de8","/images/lynx.jpg":"3281107761bb1058b8ea508e9b794bf3e9ee4cc6ae12dade2931f3060063466f","/images/landmark.jpg":"8ff822de65010ee2c1b4a779cc21bd92808c18b2a6596d129ec166d16e4123ee","/images/gjomleze.jpg":"0985e0bc248ea4f713a2f2ac15b9ac197d62ddc6ac758c3c77b0b129d729090d","/images/galeb.jpg":"5426ff64882246c1c64123ddbddca2c97b76cec46c60e73a205a9bac74d300d0","/images/filiposki.jpg":"ac80ba7c7af2c309a2c0d0d1e5588cade61528fb240a425b15b70383b8dbad4d","/images/filigran.jpg":"2244969aa95ad457edf196a1785cca9ea1af407c0c83993b9e920993b20d5823","/images/diving.jpg":"f7c36a7cf1a44d36b68f7ba708de350488be8aec6dd440528267ebdb5dec8a20","/images/crkva.jpg":"9eee3c778abdc3f310f23ed899d0b373fc18c075808a421bb8f87b312505054a","/images/car.png":"8768a386868732712a9a94552071563f632f79781f0d375dd0470c378977b4d4"}}
+[debug] [2026-07-30T08:54:14.491Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/365226111941/sites/visit-ohrid-f9892/versions/1e90f40f9250ae03:populateFiles 200
+[debug] [2026-07-30T08:54:14.491Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/365226111941/sites/visit-ohrid-f9892/versions/1e90f40f9250ae03:populateFiles {"uploadUrl":"https://upload-firebasehosting.googleapis.com/upload/sites/visit-ohrid-f9892/versions/1e90f40f9250ae03/files"}
+[debug] [2026-07-30T08:54:14.492Z] [hosting][populate queue][FINAL] {"max":1166,"min":1166,"avg":1166,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":1166}
+[debug] [2026-07-30T08:54:14.492Z] [hosting] uploads queued: 0
+[debug] [2026-07-30T08:54:14.493Z] [hosting][upload queue][FINAL] {"max":0,"min":9999999999,"avg":0,"active":0,"complete":0,"success":0,"errored":0,"retried":0,"total":0,"elapsed":1785401654493}
+[info] i  hosting: upload complete 
+[info] +  hosting[visit-ohrid-f9892]: file upload complete 
+[debug] [2026-07-30T08:54:14.493Z] [hosting] deploy completed after 1219ms
+[debug] [2026-07-30T08:54:14.494Z] [
+  {
+    "config": {
+      "public": "dist/VisitOhrid/browser",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "rewrites": [
+        {
+          "source": "**",
+          "destination": "/index.html"
+        }
+      ],
+      "site": "visit-ohrid-f9892"
+    },
+    "version": "projects/365226111941/sites/visit-ohrid-f9892/versions/1e90f40f9250ae03"
+  }
+]
+[info] i  hosting[visit-ohrid-f9892]: finalizing version... 
+[debug] [2026-07-30T08:54:14.497Z] Checked if tokens are valid: true, expires at: 1785402690719
+[debug] [2026-07-30T08:54:14.497Z] Checked if tokens are valid: true, expires at: 1785402690719
+[debug] [2026-07-30T08:54:14.498Z] >>> [apiv2][query] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/visit-ohrid-f9892/versions/1e90f40f9250ae03 updateMask=status%2Cconfig
+[debug] [2026-07-30T08:54:14.498Z] >>> [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/visit-ohrid-f9892/versions/1e90f40f9250ae03 {"status":"FINALIZED","config":{"rewrites":[{"glob":"**","path":"/index.html"}]}}
+[debug] [2026-07-30T08:54:15.987Z] <<< [apiv2][status] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/visit-ohrid-f9892/versions/1e90f40f9250ae03 200
+[debug] [2026-07-30T08:54:15.987Z] <<< [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/visit-ohrid-f9892/versions/1e90f40f9250ae03 {"name":"projects/365226111941/sites/visit-ohrid-f9892/versions/1e90f40f9250ae03","status":"FINALIZED","config":{"rewrites":[{"glob":"**","path":"/index.html"}]},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-07-30T08:54:12.509637Z","createUser":{"email":"bkosto6838@gmail.com"},"finalizeTime":"2026-07-30T08:54:15.903257Z","finalizeUser":{"email":"bkosto6838@gmail.com"}}
+[debug] [2026-07-30T08:54:15.988Z] [hosting] finalized version for visit-ohrid-f9892:[object Object]
+[info] +  hosting[visit-ohrid-f9892]: version finalized 
+[info] i  hosting[visit-ohrid-f9892]: releasing new version... 
+[debug] [2026-07-30T08:54:15.989Z] Checked if tokens are valid: true, expires at: 1785402690719
+[debug] [2026-07-30T08:54:15.989Z] Checked if tokens are valid: true, expires at: 1785402690719
+[debug] [2026-07-30T08:54:15.989Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/visit-ohrid-f9892/channels/live/releases versionName=projects%2F365226111941%2Fsites%2Fvisit-ohrid-f9892%2Fversions%2F1e90f40f9250ae03
+[debug] [2026-07-30T08:54:15.989Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/visit-ohrid-f9892/channels/live/releases {}
+[debug] [2026-07-30T08:54:17.382Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/visit-ohrid-f9892/channels/live/releases 200
+[debug] [2026-07-30T08:54:17.382Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/visit-ohrid-f9892/channels/live/releases {"name":"projects/365226111941/sites/visit-ohrid-f9892/channels/live/releases/1785401656343000","version":{"name":"projects/365226111941/sites/visit-ohrid-f9892/versions/1e90f40f9250ae03","status":"FINALIZED","config":{"rewrites":[{"glob":"**","path":"/index.html"}]},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-07-30T08:54:12.509637Z","createUser":{"email":"bkosto6838@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocL1q17XKv_irlPm84mH8PaIIdPgyFUV4UlshHdeYUW0hw9HIw=mo"},"finalizeTime":"2026-07-30T08:54:15.903257Z","finalizeUser":{"email":"bkosto6838@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocL1q17XKv_irlPm84mH8PaIIdPgyFUV4UlshHdeYUW0hw9HIw=mo"}},"type":"DEPLOY","releaseTime":"2026-07-30T08:54:16.343Z","releaseUser":{"email":"bkosto6838@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocL1q17XKv_irlPm84mH8PaIIdPgyFUV4UlshHdeYUW0hw9HIw=mo"}}
+[debug] [2026-07-30T08:54:17.383Z] [hosting] release: {"name":"projects/365226111941/sites/visit-ohrid-f9892/channels/live/releases/1785401656343000","version":{"name":"projects/365226111941/sites/visit-ohrid-f9892/versions/1e90f40f9250ae03","status":"FINALIZED","config":{"rewrites":[{"glob":"**","path":"/index.html"}]},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-07-30T08:54:12.509637Z","createUser":{"email":"bkosto6838@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocL1q17XKv_irlPm84mH8PaIIdPgyFUV4UlshHdeYUW0hw9HIw=mo"},"finalizeTime":"2026-07-30T08:54:15.903257Z","finalizeUser":{"email":"bkosto6838@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocL1q17XKv_irlPm84mH8PaIIdPgyFUV4UlshHdeYUW0hw9HIw=mo"}},"type":"DEPLOY","releaseTime":"2026-07-30T08:54:16.343Z","releaseUser":{"email":"bkosto6838@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocL1q17XKv_irlPm84mH8PaIIdPgyFUV4UlshHdeYUW0hw9HIw=mo"}}
+[info] +  hosting[visit-ohrid-f9892]: release complete 
+[info] 
+[info] +  Deploy complete! 
+[info] 
+[info] Project Console: https://console.firebase.google.com/project/visit-ohrid-f9892/overview
+[info] Hosting URL: https://visit-ohrid-f9892.web.app

@@ -1,0 +1,46 @@
+<section class="container dishes-page">
+  <a routerLink="/restaurants" class="back-link">← Back to Eat</a>
+
+  <h1>What to Eat</h1>
+  <p class="subtitle">Traditional Macedonian dishes and flavors to try in Ohrid</p>
+
+  <div class="search-bar">
+    <input
+      type="text"
+      placeholder="Search dishes..."
+      [(ngModel)]="searchTerm"
+      (ngModelChange)="applyFilter()"
+    />
+  </div>
+
+  @if (loading) {
+    <p>Loading...</p>
+  } @else if (error) {
+    <p class="error">{{ error }}</p>
+  } @else if (filtered.length === 0) {
+    <p>No dishes found.</p>
+  } @else {
+    <div class="dishes-grid">
+      @for (dish of filtered; track dish.id) {
+        <div class="dish-card">
+          <img
+            [src]="dish.image_url || 'https://placehold.co/400x300?text=No+Image'"
+            [alt]="dish.name"
+            class="dish-image"
+          />
+          <div class="dish-body">
+            <h3>{{ dish.name }}</h3>
+            <p class="dish-description" [class.expanded]="isExpanded(dish.id)">
+              {{ dish.description }}
+            </p>
+            @if (dish.description && dish.description.length > 150) {
+              <button class="read-more-btn" (click)="toggleExpand(dish.id)">
+                {{ isExpanded(dish.id) ? 'Show less' : 'Read more' }}
+              </button>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</section>

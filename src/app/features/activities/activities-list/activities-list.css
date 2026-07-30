@@ -1,0 +1,255 @@
+main {
+  background: var(--color-off-white);
+}
+
+app-activities-list {
+  background: var(--color-off-white);
+}
+
+.activities-page {
+  max-width: 1600px;
+  padding: var(--space-xl) var(--space-lg);
+  margin: 0 auto;
+}
+
+.activities-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xl);
+  margin: 0 calc(-1 * var(--space-lg)) var(--space-xl);
+  padding: var(--space-lg) var(--space-md);
+  background: var(--color-off-white);
+}
+
+.activities-hero__flank {
+  flex: 1;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  color: var(--color-accent);
+  white-space: nowrap;
+}
+
+.activities-hero__center {
+  flex: 0 0 auto;
+  text-align: center;
+  padding: 0 var(--space-xl);
+  border-left: 2px solid var(--color-accent);
+  border-right: 2px solid var(--color-accent);
+}
+
+.activities-hero h1 {
+  font-size: 3.25rem;
+  margin-bottom: var(--space-xs);
+  color: var(--color-navy);
+}
+
+.activities-hero .activities-subtitle {
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.activities-error {
+  color: var(--color-error);
+}
+
+.activities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+.activity-card {
+  position: relative;
+  height: 400px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--color-navy);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.activity-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-3px);
+}
+
+.activity-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(29, 36, 43, 0.9) 0%, rgba(29, 36, 43, 0.1) 50%, transparent 100%);
+  transition: background 0.3s ease;
+}
+
+.activity-card__base {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--space-lg);
+  color: var(--color-white);
+  transition: opacity 0.25s ease;
+}
+
+.activity-card__base h3 {
+  color: var(--color-white);
+  font-size: 1.4rem;
+  margin-bottom: 0.3rem;
+}
+
+.activity-card__location {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.activity-card__reveal {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--space-lg);
+  background: linear-gradient(to top, rgba(15, 22, 30, 0.96) 20%, rgba(15, 22, 30, 0.7) 70%, rgba(15, 22, 30, 0.3) 100%);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+.activity-card__reveal h3 {
+  color: var(--color-white);
+  font-size: 1.4rem;
+  margin-bottom: var(--space-xs);
+}
+
+.activity-card__reveal p {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: var(--space-sm);
+}
+
+.activity-card__book {
+  align-self: flex-start;
+  background: var(--color-accent);
+  color: var(--color-white);
+  padding: 0.55rem 1.25rem;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.activity-card__book:hover {
+  background: var(--color-accent-dark);
+}
+
+.activity-card:hover .activity-card__base {
+  opacity: 0;
+}
+
+.activity-card:hover .activity-card__reveal {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.activity-card__image-mobile {
+  display: none;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1100px) {
+  .activities-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 900px) {
+  .activities-hero {
+    flex-direction: column;
+    gap: var(--space-md);
+    margin: 0 0 var(--space-lg);
+    padding: var(--space-md) 0;
+  }
+
+  .activities-hero__flank {
+    display: none;
+  }
+
+  .activities-hero__center {
+    border: none;
+    padding: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .activities-page {
+    max-width: 100%;
+    padding: var(--space-xl) var(--space-md);
+  }
+
+  .activities-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  .activity-card {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    background-image: none !important;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .activity-card__overlay {
+    display: none;
+  }
+
+  .activity-card__base {
+    display: none;
+  }
+
+  .activity-card__image-mobile {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 220px;
+    object-fit: cover;
+  }
+
+  .activity-card__reveal {
+    position: static;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    background: var(--color-white);
+    padding: var(--space-md);
+  }
+
+  .activity-card__reveal h3 {
+    color: var(--color-navy);
+    font-size: 1.2rem;
+    margin-bottom: var(--space-xs);
+  }
+
+  .activity-card__reveal p {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .activity-card__book {
+    align-self: flex-start;
+  }
+}

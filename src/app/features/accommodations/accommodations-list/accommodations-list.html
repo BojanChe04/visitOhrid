@@ -1,0 +1,64 @@
+<section class="container accommodations-page">
+  <div class="accommodations-hero">
+    <span class="accommodations-hero__flank">HOTELS &amp; STAYS</span>
+    <div class="accommodations-hero__center">
+      <h1>Accommodations</h1>
+      <p>Find a hotel based on your dates and budget.</p>
+    </div>
+    <span class="accommodations-hero__flank">APARTMENTS &amp; VILLAS</span>
+  </div>
+
+  <div class="filters">
+    <div class="filter-group">
+      <label>Check-in</label>
+      <input type="date" [(ngModel)]="checkin" />
+    </div>
+    <div class="filter-group">
+      <label>Check-out</label>
+      <input type="date" [(ngModel)]="checkout" />
+    </div>
+    <div class="filter-group">
+      <label>Guests</label>
+      <input type="number" min="1" [(ngModel)]="adults" />
+    </div>
+    <div class="filter-group">
+      <label>Min. price (€)</label>
+      <input type="number" min="0" [(ngModel)]="minPrice" />
+    </div>
+    <div class="filter-group">
+      <label>Max. price (€)</label>
+      <input type="number" min="0" [(ngModel)]="maxPrice" />
+    </div>
+    <div class="filter-actions">
+      <button class="btn-search" (click)="runSearch()">Search</button>
+      <button class="btn-reset" (click)="resetFilters()">Reset</button>
+    </div>
+  </div>
+
+  @if (loading) {
+    <p>Loading...</p>
+  } @else if (error) {
+    <p class="error">{{ error }}</p>
+  } @else if (accommodations.length === 0) {
+    <p>No results for the selected criteria.</p>
+  } @else {
+    <div class="accommodations-grid">
+      @for (item of accommodations; track item.id) {
+        <div class="accommodation-card" [class.unavailable]="!item.available">
+          <img [src]="item.imageUrl" [alt]="item.name" class="accommodation-image" />
+          <div class="accommodation-body">
+            <h3>{{ item.name }}</h3>
+            <p class="location">📍 {{ item.location }}</p>
+
+            @if (item.available) {
+              <p class="price">{{ item.price }} {{ item.currency }} <span>total</span></p>
+              <a [href]="item.bookingUrl" target="_blank" class="btn-book">Book Now →</a>
+            } @else {
+              <p class="no-availability">No availability for the selected dates</p>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</section>

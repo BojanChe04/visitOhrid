@@ -1,0 +1,56 @@
+<header class="navbar">
+  <div class="container navbar__inner">
+    <a routerLink="/" class="navbar__logo" (click)="closeMenu()">
+      Visit<span>Ohrid</span>
+    </a>
+
+    <nav class="navbar__links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+      <a routerLink="/landmarks" routerLinkActive="active">Landmarks</a>
+      <a routerLink="/activities" routerLinkActive="active">Activities</a>
+      <a routerLink="/accommodations" routerLinkActive="active">Stay</a>
+      <a routerLink="/restaurants" routerLinkActive="active">Eat</a>
+      <a routerLink="/transport" routerLinkActive="active">Transport</a>
+      <a routerLink="/events" routerLinkActive="active">Events</a>
+      <a routerLink="/reviews" routerLinkActive="active">Reviews</a>
+    </nav>
+
+    <div class="navbar__auth">
+      @if (authService.isLoggedIn()) {
+        <span class="navbar__user">Hi, {{ authService.profile()?.display_name || authService.user()?.email }}</span>
+        <button class="btn navbar__logout" (click)="logout()">Log out</button>
+      } @else {
+        <a routerLink="/login" class="navbar__login">Log in</a>
+        <a routerLink="/register" class="btn btn-primary navbar__register">Register</a>
+      }
+    </div>
+
+    <button class="navbar__burger" (click)="toggleMenu()" [class.active]="menuOpen()" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Mobile dropdown menu -->
+  <div class="navbar__mobile-menu" [class.open]="menuOpen()">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="closeMenu()">Home</a>
+    <a routerLink="/landmarks" routerLinkActive="active" (click)="closeMenu()">Landmarks</a>
+    <a routerLink="/activities" routerLinkActive="active" (click)="closeMenu()">Activities</a>
+    <a routerLink="/accommodations" routerLinkActive="active" (click)="closeMenu()">Stay</a>
+    <a routerLink="/restaurants" routerLinkActive="active" (click)="closeMenu()">Eat</a>
+    <a routerLink="/transport" routerLinkActive="active" (click)="closeMenu()">Transport</a>
+    <a routerLink="/events" routerLinkActive="active" (click)="closeMenu()">Events</a>
+    <a routerLink="/reviews" routerLinkActive="active" (click)="closeMenu()">Reviews</a>
+
+    <div class="navbar__mobile-auth">
+      @if (authService.isLoggedIn()) {
+        <span class="navbar__user">Hi, {{ authService.profile()?.display_name || authService.user()?.email }}</span>
+        <button class="btn navbar__logout" (click)="logout()">Log out</button>
+      } @else {
+        <a routerLink="/login" (click)="closeMenu()">Log in</a>
+        <a routerLink="/register" class="btn btn-primary" (click)="closeMenu()">Register</a>
+      }
+    </div>
+  </div>
+</header>

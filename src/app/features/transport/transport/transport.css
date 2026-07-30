@@ -1,0 +1,306 @@
+.transport-page {
+  background: var(--color-off-white);
+  padding: var(--space-xl) 0 calc(var(--space-xl) * 1.5);
+}
+
+/* ===== Hero ===== */
+
+.transport-hero {
+  max-width: 700px;
+  text-align: center;
+  margin: 0 auto var(--space-xl);
+}
+
+.transport-hero__eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+  margin-bottom: var(--space-xs);
+}
+
+.transport-hero h1 {
+  font-size: 2.75rem;
+  margin-bottom: var(--space-sm);
+}
+
+.transport-hero p {
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+}
+
+/* ===== Journey wrapper with center connecting line ===== */
+
+.transport-journey {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.transport-journey::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: var(--color-border);
+  transform: translateX(-50%);
+  z-index: 0;
+}
+
+/* ===== Big nodes (Bus, Taxi, Car Rental, Transfers) ===== */
+
+.transport-node--big {
+  width: 100%;
+  max-width: 1050px;
+  background: var(--color-white);
+  border-radius: var(--radius);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-md);
+  margin-top:  var(--space-md);
+  position: relative;
+  z-index: 1;
+  box-shadow: var(--shadow-sm);
+}
+
+.transport-block-image {
+  margin-bottom: var(--space-md);
+}
+
+.transport-block-image img {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  display: block;
+}
+
+.image-placeholder {
+  width: 100%;
+  height: 320px;
+  border-radius: var(--radius);
+  background: var(--color-sky);
+  color: var(--color-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px dashed var(--color-accent);
+}
+
+.transport-block__tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-accent);
+  margin-bottom: 0.3rem;
+}
+
+.transport-node--big h2 {
+  font-size: 1.9rem;
+  margin-bottom: var(--space-sm);
+}
+
+.transport-node--big > .transport-block-content > p {
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  font-size: 1.02rem;
+  margin-bottom: var(--space-md);
+}
+
+/* ===== Small nodes (contact info) ===== */
+
+.transport-node--small {
+  width: 100%;
+  max-width: 600px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-xl);
+  position: relative;
+  z-index: 1;
+}
+
+.transport-node__title {
+  font-size: 1.1rem;
+  color: var(--color-navy);
+  margin-bottom: var(--space-md);
+}
+
+/* ===== Link buttons ===== */
+
+.transport-links {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.transport-link-btn {
+  display: inline-block;
+  padding: 0.65rem 1.4rem;
+  background: var(--color-accent);
+  color: var(--color-white) !important;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.transport-link-btn:hover {
+  background: var(--color-accent-dark);
+  transform: translateY(-2px);
+}
+
+/* ===== Contact cards ===== */
+
+.contact-cards--grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+}
+
+.contact-card {
+  padding: var(--space-md);
+  background: var(--color-off-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  height: 180px;
+}
+
+.contact-card__name {
+  font-weight: 700;
+  color: var(--color-navy);
+  margin-bottom: 0.3rem;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.contact-card__phone {
+  display: inline-block;
+  color: var(--color-accent);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.2rem;
+}
+
+.contact-card__phone:hover {
+  text-decoration: underline;
+}
+
+.contact-card__address {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.contact-card__link {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-navy);
+  background: var(--color-sky);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.contact-card__link:hover {
+  background: var(--color-accent);
+  color: var(--color-white);
+}
+
+/* ===== Hero ===== */
+
+.transport-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-xl);
+  padding: var(--space-lg) var(--space-md);
+  background: var(--color-off-white);
+}
+
+.transport-hero__flank {
+  flex: 1;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  color: var(--color-accent);
+  white-space: nowrap;
+}
+
+.transport-hero__center {
+  flex: 0 0 auto;
+  text-align: center;
+  padding: 0 var(--space-xl);
+  border-left: 2px solid var(--color-accent);
+  border-right: 2px solid var(--color-accent);
+}
+
+.transport-hero h1 {
+  font-size: 3.25rem;
+  margin-bottom: var(--space-xs);
+  color: var(--color-navy);
+}
+
+.transport-hero p {
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+  .transport-hero {
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-md) 0;
+    margin-bottom: var(--space-lg);
+  }
+
+  .transport-hero__flank {
+    display: none;
+  }
+
+  .transport-hero__center {
+    border: none;
+    padding: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .transport-hero h1 {
+    font-size: 2.2rem;
+  }
+}
+
+/* ===== Mobile ===== */
+
+@media (max-width: 700px) {
+  .contact-cards--grid {
+    grid-template-columns: 1fr;
+  }
+
+  .transport-block-image img,
+  .image-placeholder {
+    height: 220px;
+  }
+
+  .transport-node--big h2 {
+    font-size: 1.5rem;
+  }
+
+  .transport-node--big,
+  .transport-node--small {
+    padding: var(--space-md);
+  }
+}

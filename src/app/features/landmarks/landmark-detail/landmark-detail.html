@@ -1,0 +1,17 @@
+<div class="landmark-detail-page">
+  <div *ngIf="loading">Loading landmark...</div>
+
+  <div *ngIf="error">{{ error }}</div>
+
+  <div *ngIf="!loading && !error && landmark">
+    <img
+      *ngIf="landmark.image_url"
+      [src]="landmark.image_url"
+      [alt]="landmark.name"
+    />
+    <h1>{{ landmark.name }}</h1>
+    <p *ngIf="landmark.location">{{ landmark.location }}</p>
+    <p *ngIf="landmark.description">{{ landmark.description }}</p>
+    <p *ngIf="landmark.price_range">Price range: {{ landmark.price_range }}</p>
+  </div>
+</div>

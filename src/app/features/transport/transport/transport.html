@@ -1,0 +1,99 @@
+<div class="transport-page">
+  <div class="transport-hero container">
+    <span class="transport-hero__flank">BUSES &amp; TAXIS</span>
+    <div class="transport-hero__center">
+      <h1>Getting Around Ohrid</h1>
+      <p>Buses, taxis, car rentals, and private transfers to help you explore Ohrid and beyond.</p>
+    </div>
+    <span class="transport-hero__flank">CAR RENTAL &amp; TRANSFERS</span>
+  </div>
+
+  <div class="transport-journey container">
+
+    <!-- BUS: big block -->
+    <div class="transport-node transport-node--big">
+      <div class="transport-block-image">
+        <img *ngIf="busImage" [src]="busImage" alt="Bus in Ohrid" />
+        <div class="image-placeholder" *ngIf="!busImage">Add image</div>
+      </div>
+      <div class="transport-block-content">
+        <span class="transport-block__tag">By Bus</span>
+        <h2>Bus</h2>
+        <p>{{ busIntro }}</p>
+        <div class="transport-links">
+          <a *ngFor="let link of busLinks" [href]="link.url" target="_blank" rel="noopener" class="transport-link-btn">{{ link.label }}</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAXI: big block -->
+    <div class="transport-node transport-node--big">
+      <div class="transport-block-image">
+        <img *ngIf="taxiImage" [src]="taxiImage" alt="Taxi in Ohrid" />
+        <div class="image-placeholder" *ngIf="!taxiImage">Add image</div>
+      </div>
+      <div class="transport-block-content">
+        <span class="transport-block__tag">By Taxi</span>
+        <h2>Taxi</h2>
+        <p>Local taxi companies you can call directly around Ohrid.</p>
+      </div>
+    </div>
+
+    <!-- TAXI: small contact block -->
+    <div class="transport-node transport-node--small">
+      <h3 class="transport-node__title">Taxi Contacts</h3>
+      <div class="contact-cards contact-cards--grid">
+        <div class="contact-card" *ngFor="let item of taxis">
+          <div class="contact-card__name">{{ item.name }}</div>
+          <a [href]="'tel:' + item.phone" class="contact-card__phone">📞 {{ item.phone }}</a>
+          <div class="contact-card__address">{{ item.address }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAR RENTAL: big block -->
+    <div class="transport-node transport-node--big">
+      <div class="transport-block-image">
+        <img *ngIf="carRentalImage" [src]="carRentalImage" alt="Car rental in Ohrid" />
+        <div class="image-placeholder" *ngIf="!carRentalImage">Add image</div>
+      </div>
+      <div class="transport-block-content">
+        <span class="transport-block__tag">Self-Drive</span>
+        <h2>Car Rental</h2>
+        <p>Rent a car to explore Ohrid and the surrounding region at your own pace.</p>
+      </div>
+    </div>
+
+    <!-- CAR RENTAL: small contact block -->
+    <div class="transport-node transport-node--small">
+      <h3 class="transport-node__title">Car Rental Contacts</h3>
+      <div class="contact-cards contact-cards--grid">
+        <div class="contact-card" *ngFor="let item of carRentals">
+          <div class="contact-card__name">
+            {{ item.name }}
+            <a *ngIf="item.website" [href]="item.website" target="_blank" rel="noopener" class="contact-card__link">Website ↗</a>
+          </div>
+          <a [href]="'tel:' + item.phone" class="contact-card__phone">📞 {{ item.phone }}</a>
+          <div class="contact-card__address">{{ item.address }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRANSFERS: big block -->
+    <div class="transport-node transport-node--big">
+      <div class="transport-block-image">
+        <img *ngIf="transferImage" [src]="transferImage" alt="Airport transfer in Ohrid" />
+        <div class="image-placeholder" *ngIf="!transferImage">Add image</div>
+      </div>
+      <div class="transport-block-content">
+        <span class="transport-block__tag">Door to Door</span>
+        <h2>Private Transfers</h2>
+        <p>{{ transferIntro }}</p>
+        <div class="transport-links">
+          <a *ngFor="let link of transferLinks" [href]="link.url" target="_blank" rel="noopener" class="transport-link-btn">{{ link.label }}</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

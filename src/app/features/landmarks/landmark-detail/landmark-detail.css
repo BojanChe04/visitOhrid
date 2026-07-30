@@ -1,0 +1,22 @@
+.landmark-detail-page {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.landmark-detail-page img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.landmark-detail-page h1 {
+  margin-bottom: 0.5rem;
+}
+
+.landmark-detail-page p {
+  color: #444;
+  line-height: 1.5;
+}

@@ -1,0 +1,136 @@
+.eat-split {
+  position: relative;
+  display: flex;
+  min-height: calc(100vh - 80px);
+  width: 100%;
+  overflow: hidden;
+}
+
+.eat-half {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  text-decoration: none;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  transition: flex 0.5s ease;
+}
+
+.eat-half--restaurants {
+  background-image:
+    linear-gradient(to bottom, rgba(10, 14, 20, 0.15) 0%, rgba(10, 14, 20, 0.55) 55%, rgba(10, 14, 20, 0.85) 100%),
+    url('https://wsfngerjnwybonjwlbro.supabase.co/storage/v1/object/public/restaurants-images/kajche.jpg');
+}
+
+.eat-half--dishes {
+  background-image:
+    linear-gradient(to bottom, rgba(10, 14, 20, 0.15) 0%, rgba(10, 14, 20, 0.55) 55%, rgba(10, 14, 20, 0.85) 100%),
+    url('https://wsfngerjnwybonjwlbro.supabase.co/storage/v1/object/public/cuisine-images/tavceGravce.jpg');
+}
+
+.eat-half:hover {
+  flex: 1.15;
+}
+
+.eat-half__content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: var(--color-white);
+  padding: var(--space-xl) var(--space-lg) var(--space-xl);
+  width: 100%;
+}
+
+.eat-half__eyebrow {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.9;
+  margin-bottom: 0.25rem;
+}
+
+.eat-half__title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin: 0 0 var(--space-sm);
+  letter-spacing: -0.02em;
+  color: var(--color-white);
+}
+
+.eat-half__subtitle {
+  font-size: 1rem;
+  max-width: 320px;
+  margin: 0 auto var(--space-md);
+  opacity: 0.9;
+  line-height: 1.5;
+}
+
+.eat-half__cta {
+  display: inline-block;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+  color: var(--color-white);
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.eat-half:hover .eat-half__cta {
+  background: var(--color-white);
+  color: var(--color-navy, #1d242b);
+  border-color: var(--color-white);
+}
+
+.eat-split__divider {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 768px) {
+  .eat-split {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .eat-half {
+    min-height: 100vh;
+  }
+
+  .eat-half:hover {
+    flex: 1;
+  }
+
+  .eat-half__title {
+    font-size: 2.75rem;
+  }
+
+  .eat-half__content {
+    padding-bottom: 4rem;
+  }
+
+  .eat-split__divider {
+    display: none;
+  }
+}

@@ -1,0 +1,64 @@
+<section class="container review-form-page">
+  @if (!authService.isLoggedIn()) {
+    <div class="auth-required">
+      <h2>Log in to write a review</h2>
+      <p>You need an account to share your experience.</p>
+      <a routerLink="/login" class="btn-primary">Log In</a>
+    </div>
+  } @else if (success) {
+    <div class="success-message">
+      <h2>Thank you!</h2>
+      <p>Your review has been posted.</p>
+    </div>
+  } @else {
+    <h1>Write a Review</h1>
+    <p class="subtitle">Share your experience in Ohrid</p>
+
+    <form (ngSubmit)="submit()" class="review-form">
+      <div class="form-group">
+        <label>Your Rating</label>
+        <div class="star-input">
+          @for (i of [1, 2, 3, 4, 5]; track i) {
+            <span
+              class="star"
+              [class.filled]="i <= rating"
+              (click)="setRating(i)">★</span>
+          }
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Your Review</label>
+        <textarea
+          [(ngModel)]="comment"
+          name="comment"
+          rows="6"
+          placeholder="Tell us about your experience..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Add a Photo (optional)</label>
+
+        @if (!imagePreview) {
+          <label class="file-upload">
+            <input type="file" accept="image/*" (change)="onFileSelected($event)" hidden />
+            <span>📷 Choose a photo</span>
+          </label>
+        } @else {
+          <div class="image-preview">
+            <img [src]="imagePreview" alt="Preview" />
+            <button type="button" class="remove-image" (click)="removeImage()">✕ Remove</button>
+          </div>
+        }
+      </div>
+
+      @if (error) {
+        <p class="form-error">{{ error }}</p>
+      }
+
+      <button type="submit" class="btn-primary" [disabled]="submitting">
+        {{ submitting ? 'Posting...' : 'Post Review' }}
+      </button>
+    </form>
+  }
+</section>

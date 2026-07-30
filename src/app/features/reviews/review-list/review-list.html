@@ -1,0 +1,63 @@
+<section class="reviews-page">
+  <div class="container reviews-page__inner">
+    <h1>Traveler Stories</h1>
+    <p class="subtitle">What visitors are saying about their experience in Ohrid</p>
+
+    <div class="reviews-actions">
+      @if (authService.isLoggedIn()) {
+        <a routerLink="/reviews/new" class="btn-primary">Write a Review</a>
+      } @else {
+        <p class="login-prompt">
+          <a routerLink="/login">Log in</a> to share your own experience.
+        </p>
+      }
+    </div>
+
+    @if (loading) {
+      <p>Loading...</p>
+    } @else if (error) {
+      <p class="error">{{ error }}</p>
+    } @else if (reviews.length === 0) {
+      <p>No reviews yet. Be the first to share your experience!</p>
+    } @else {
+      <div class="reviews-grid">
+        @for (review of paginatedReviews; track review.id) {
+          <div class="review-card">
+            <div class="review-card__image-wrap">
+              @if (review.image_url) {
+                <img [src]="review.image_url" [alt]="'Photo from ' + (review.user_name || 'traveler')" class="review-image" />
+              }
+              <div class="review-stars">
+                @for (star of stars(review.rating); track $index) {
+                  <span [class.filled]="star">★</span>
+                }
+              </div>
+            </div>
+
+            <div class="review-card__body">
+              <p class="review-comment">{{ review.comment }}</p>
+              <div class="review-footer">
+                <span class="review-author">{{ review.user_name || 'Anonymous traveler' }}</span>
+                <span class="review-date">{{ review.created_at | date: 'MMM d, y' }}</span>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- Vertical pagination -->
+  @if (totalPages > 1) {
+    <div class="pagination-vertical">
+      @for (page of pageNumbers; track page) {
+        <button
+          class="pagination-dot"
+          [class.active]="page === currentPage"
+          (click)="goToPage(page)"
+          [attr.aria-label]="'Go to page ' + (page + 1)">
+        </button>
+      }
+    </div>
+  }
+</section>

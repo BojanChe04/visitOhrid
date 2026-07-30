@@ -1,0 +1,53 @@
+<section class="container restaurants-page">
+  <a routerLink="/restaurants" class="back-link">← Back to Eat</a>
+
+  <h1>Where to Eat</h1>
+  <p class="subtitle">The best restaurants around Lake Ohrid</p>
+
+  <div class="search-bar">
+    <input
+      type="text"
+      placeholder="Search by name or location..."
+      [(ngModel)]="searchTerm"
+      (ngModelChange)="applyFilter()"
+    />
+  </div>
+
+  @if (loading) {
+    <p>Loading...</p>
+  } @else if (error) {
+    <p class="error">{{ error }}</p>
+  } @else if (filtered.length === 0) {
+    <p>No restaurants found.</p>
+  } @else {
+    <div class="restaurants-grid">
+      @for (restaurant of filtered; track restaurant.id) {
+        <div class="restaurant-card">
+          <img
+            [src]="restaurant.image_url || 'https://placehold.co/400x300?text=No+Image'"
+            [alt]="restaurant.name"
+            class="restaurant-image"
+          />
+          <div class="restaurant-body">
+            <h3>{{ restaurant.name }}</h3>
+            <p class="location">📍 {{ restaurant.location }}</p>
+            <p class="description" [class.expanded]="isExpanded(restaurant.id)">
+              {{ restaurant.description }}
+            </p>
+            @if (restaurant.description && restaurant.description.length > 150) {
+              <button class="read-more-btn" (click)="toggleExpand(restaurant.id)">
+                {{ isExpanded(restaurant.id) ? 'Show less' : 'Read more' }}
+              </button>
+            }
+
+            <div class="card-actions">
+              @if (restaurant.website_url) {
+                <a [href]="restaurant.website_url" target="_blank" class="btn-visit">Visit Website →</a>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</section>

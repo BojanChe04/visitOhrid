@@ -1,0 +1,159 @@
+.landmarks-page {
+  background: var(--color-off-white);
+  padding: var(--space-xl) 0 calc(var(--space-xl) * 1.5);
+}
+
+.landmarks-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-xl);
+  padding: var(--space-lg) var(--space-md);
+  background: var(--color-off-white);
+}
+
+.landmarks-hero__flank {
+  flex: 1;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  color: var(--color-accent);
+  white-space: nowrap;
+}
+
+.landmarks-hero__center {
+  flex: 0 0 auto;
+  text-align: center;
+  padding: 0 var(--space-xl);
+  border-left: 2px solid var(--color-accent);
+  border-right: 2px solid var(--color-accent);
+}
+
+.landmarks-hero h1 {
+  font-size: 3.25rem;
+  margin-bottom: var(--space-xs);
+  color: var(--color-navy);
+}
+
+.landmarks-hero p {
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.status-message {
+  text-align: center;
+  color: var(--color-text-muted);
+  padding: var(--space-lg) 0;
+}
+
+.landmarks-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.landmark-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.landmark-step.reverse {
+  flex-direction: row-reverse;
+}
+
+.landmark-step-image {
+  flex: 1;
+  min-width: 0;
+}
+
+.landmark-step-image img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  display: block;
+  box-shadow: var(--shadow-md);
+}
+
+.landmark-step-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.landmark-step-content h2 {
+  font-size: 2rem;
+  margin-bottom: var(--space-sm);
+}
+
+.landmark-step-location {
+  color: var(--color-accent);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: var(--space-sm);
+}
+
+.landmark-step-description {
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  font-size: 1.05rem;
+}
+
+.landmarks-map-section {
+  margin-top: var(--space-xl);
+}
+
+.landmarks-map-section h2 {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  font-size: 1.75rem;
+  margin-bottom: var(--space-md);
+  text-align: center;
+}
+
+.map-embed {
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.map-embed iframe {
+  display: block;
+  width: 100%;
+}
+@media (max-width: 900px) {
+  .landmarks-hero {
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-md) 0;
+    margin-bottom: var(--space-lg);
+  }
+
+  .landmarks-hero__flank {
+    display: none;
+  }
+
+  .landmarks-hero__center {
+    border: none;
+    padding: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .landmark-step,
+  .landmark-step.reverse {
+    flex-direction: column;
+  }
+
+  .landmark-step-image img {
+    height: 260px;
+  }
+
+  .landmarks-hero h1 {
+    font-size: 2.2rem;
+  }
+}

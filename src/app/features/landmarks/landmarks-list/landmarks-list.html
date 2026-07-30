@@ -1,0 +1,48 @@
+<div class="landmarks-page">
+  <div class="landmarks-hero container">
+    <span class="landmarks-hero__flank">HISTORIC SITES</span>
+    <div class="landmarks-hero__center">
+      <h1>Landmarks</h1>
+      <p>Discover the historic sites and natural wonders of Ohrid.</p>
+    </div>
+    <span class="landmarks-hero__flank">NATURAL WONDERS</span>
+  </div>
+
+
+  <div *ngIf="loading" class="status-message">Loading landmarks...</div>
+
+  <div *ngIf="error" class="status-message">{{ error }}</div>
+
+  <div *ngIf="!loading && !error && landmarks.length === 0" class="status-message">
+    No landmarks found.
+  </div>
+
+  <div class="landmarks-steps container" *ngIf="!loading && !error">
+    <a class="landmark-step" *ngFor="let landmark of landmarks; let i = index" [class.reverse]="i % 2 === 1" [routerLink]="['/landmarks', landmark.id]">
+      <div class="landmark-step-image">
+        <img *ngIf="landmark.image_url" [src]="landmark.image_url" [alt]="landmark.name" />
+      </div>
+      <div class="landmark-step-content">
+        <h2>{{ landmark.name }}</h2>
+        <p *ngIf="landmark.location" class="landmark-step-location">{{ landmark.location }}</p>
+        <p *ngIf="landmark.description" class="landmark-step-description">{{ landmark.description }}</p>
+      </div>
+    </a>
+  </div>
+
+  <div class="landmarks-map-section container">
+    <h2>Explore on the Map</h2>
+    <div class="map-embed">
+      <iframe
+        src="https://www.google.com/maps?q=landmarks+ohrid&t=&z=15&ie=UTF8&iwloc=&output=embed"
+        width="100%"
+        height="450"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+
+</div>

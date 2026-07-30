@@ -1,0 +1,42 @@
+<section class="container activities-page">
+  <div class="activities-hero">
+    <span class="activities-hero__flank">ADVENTURE AWAITS</span>
+    <div class="activities-hero__center">
+      <h1>Things to Do</h1>
+      <p class="activities-subtitle">Adventures on the lake, in the mountains, and beyond</p>
+    </div>
+    <span class="activities-hero__flank">EXPLORE OHRID</span>
+  </div>
+
+  @if (loading()) {
+    <p>Loading activities...</p>
+  } @else if (error()) {
+    <p class="activities-error">{{ error() }}</p>
+  } @else {
+    <div class="activities-grid">
+      @for (activity of activities(); track activity.id) {
+        <div class="activity-card" [style.background-image]="'url(' + activity.image_url + ')'">
+          <img [src]="activity.image_url" [alt]="activity.name" class="activity-card__image-mobile" />
+          <div class="activity-card__overlay"></div>
+
+          <div class="activity-card__base">
+            <h3>{{ activity.name }}</h3>
+            @if (activity.location) {
+              <span class="activity-card__location">📍 {{ activity.location }}</span>
+            }
+          </div>
+
+          <div class="activity-card__reveal">
+            <h3>{{ activity.name }}</h3>
+            <p>{{ activity.cleanDescription }}</p>
+            @if (activity.bookingUrl) {
+              <a [href]="activity.bookingUrl" target="_blank" class="activity-card__book">
+                Book Now →
+              </a>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</section>
